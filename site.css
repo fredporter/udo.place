@@ -1887,3 +1887,17 @@ nav.tools #appearance { margin-left:auto }
   padding:.85rem 0 0;
 }
 main .credits { margin:2rem auto 0 }
+
+#places { margin:2rem 0; text-align:center; font-family:var(--reader); font-size:var(--reading-size) }
+#places h2 { text-align:left; font:700 1.25em var(--reader) }
+.place-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,6em),1fr)); gap:.6rem; margin:1rem 0 }
+#places .place-card { flex-direction:column; font:inherit; padding:1em .2em; gap:.75em; background:var(--usx-color-surface); color:var(--usx-color-on-surface) }
+.place-card svg { height:clamp(4rem,10vw,6rem); width:90%; fill:var(--usx-color-green-200); stroke:var(--usx-color-green-900); stroke-width:.15; overflow:visible }
+.place-card:nth-child(2) svg { fill:var(--usx-color-yellow-200); stroke:var(--usx-color-yellow-900) }
+.place-card:nth-child(3) svg { fill:var(--usx-color-red-200); stroke:var(--usx-color-red-900) }
+#places .place-card:is(:hover,:focus-visible) { border-color:var(--usx-color-primary); background:var(--usx-color-surface-hover) }
+#world svg { width:20px; height:20px; fill:currentColor; display:block }
+#places .place-card[aria-pressed="true"] { border-color:var(--usx-color-primary); box-shadow:inset 0 0 0 1px var(--usx-color-primary) }
+#study { text-align:left; line-height:var(--usx-line-height-relaxed); margin:1rem 0 }
+#study h3 { font:700 1.1em var(--reader); margin:0 }
+#study p { margin:.45rem 0 }

@@ -54,6 +54,41 @@ function splitSeam(geometry) {
   return {type:"MultiPolygon", coordinates:result}
 }
 
+const studies = {
+  Australia: ["Islands north and south", "Find Tasmania off the southern coast, then trace the mainland north to Cape York. Compare the gap across Bass Strait with the crossing to New Guinea."],
+  France: ["Two coastlines", "Trace the Atlantic coast south to Spain. Follow the border east to the Mediterranean, then look southeast for Corsica."],
+  Japan: ["An arc of islands", "Start at Hokkaido in the north. Follow Honshu southwest, then find Shikoku and Kyushu. Which island lies closest to the Korean Peninsula?"]
+}
+const study = document.querySelector("#study")
+function placeCard(button, feature) {
+  // Use the atlas geometry for both the thumbnail and the selected extent.
+  const rings = feature.geometry.coordinates.map(polygon => polygon[0])
+    .filter(ring => feature.properties.name !== "France" || ring[0][1] > 40)
+  const bounds = L.latLngBounds(rings.flat().map(([x,y]) => [y,x]))
+  const width = bounds.getEast() - bounds.getWest()
+  const height = bounds.getNorth() - bounds.getSouth()
+  const outline = document.createElementNS("http://www.w3.org/2000/svg", "svg")
+  outline.setAttribute("aria-hidden", "true")
+  outline.setAttribute("viewBox", [bounds.getWest(), -bounds.getNorth(), width, height].join(" "))
+  const path = document.createElementNS(outline.namespaceURI, "path")
+  path.setAttribute("d", rings.map(ring => "M" + ring.map(([x,y]) => [x,-y].join(",")).join("L") + "Z").join(""))
+  outline.append(path)
+  button.prepend(outline)
+  button.onclick = () => {
+    map.fitBounds(bounds, {padding:[36,36], animate:false})
+    map.closePopup()
+    const [title, prompt] = studies[button.dataset.country]
+    study.querySelector("h3").textContent = button.dataset.country + " · " + title
+    study.querySelector("p").textContent = prompt
+    study.hidden = false
+    for (const card of document.querySelectorAll(".place-card")) {
+      card.setAttribute("aria-pressed", String(card === button))
+    }
+    atlas.focus({preventScroll:true})
+    atlas.scrollIntoView({block:"start"})
+  }
+}
+
 const tints = ["green-800","red-700","yellow-700","cyan-800","red-400","green-600"]
 fetch("/countries-110m.json").then(response => response.json()).then(data => {
   const countries = topojson.feature(data, data.objects.countries)
@@ -66,6 +101,9 @@ fetch("/countries-110m.json").then(response => response.json()).then(data => {
       layer.on("add", () => layer.getElement().style.setProperty("--tint",
         "color-mix(in srgb,var(--usx-color-" + tint + ") 40%,var(--paper))"))
       layer.bindPopup(feature.properties.name)
+      for (const button of document.querySelectorAll(".place-card")) {
+        if (button.dataset.country === feature.properties.name) placeCard(button, feature)
+      }
     }
   }).addTo(map)
   for (const [lat,lng,name] of [[-19,-131,"Pacifique"],[9,-35,"Atlantique"],[-25,81,"Indien"]]) {
@@ -73,6 +111,15 @@ fetch("/countries-110m.json").then(response => response.json()).then(data => {
       html:'<span lang="fr">Océan<br>'+name+'</span>'})
     L.marker([lat,lng], {icon, interactive:false, keyboard:false}).addTo(map)
   }
+  document.querySelector("#world").onclick = () => {
+    map.closePopup()
+    study.hidden = true
+    for (const card of document.querySelectorAll(".place-card")) card.setAttribute("aria-pressed", "false")
+    overview()
+    atlas.focus({preventScroll:true})
+    atlas.scrollIntoView({block:"start"})
+  }
+  document.querySelector("#places").hidden = false
   map.attributionControl.addAttribution("Natural Earth · Flâneur")
 }).catch(() => {
   map.remove()
