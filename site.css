@@ -1787,8 +1787,6 @@ main a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px }
 }
 main a, main a:visited { color:var(--usx-color-primary) }
 main h1 { line-height:1.2; font-size:clamp(2rem,5vw,3rem); letter-spacing:-.035em }
-.entry { display:block; padding:1rem 0; border-bottom:1px solid var(--usx-color-border); text-decoration:none }
-.entry:hover { text-decoration:underline }
 #atlas .leaflet-popup-content { color:var(--usx-color-gray-900) }
 pre { overflow:auto }
 
@@ -1846,24 +1844,46 @@ main .usx-prose h1, main .w > h1 { font-size:clamp(1.65rem,calc(var(--reading-si
 main .usx-prose h2, main > h2 { font-size:calc(var(--reading-size) * 1.25) }
 main .usx-prose pre { font-size:.9em }
 .tools { position:relative; z-index:1001; font-family:var(--usx-font-family-sans) }
-.tools .reading-tools { margin-left:auto; display:flex; align-items:center; position:relative }
+.tools .reading-tools { display:flex; align-items:center; position:relative }
 .tools [hidden] { display:none }
 .tools button.usx-btn { margin:0; padding:0; min-width:42px }
 .tools button:disabled { opacity:.38; cursor:default }
 .tools #scale { font-size:.78rem; font-variant-numeric:tabular-nums; min-width:54px }
 .tools #faces {
-  position:absolute; top:calc(100% + .35rem); right:0; padding:.35rem;
+  position:absolute; bottom:calc(100% + .35rem); left:50%; transform:translateX(-50%); padding:.35rem;
   background:var(--usx-color-surface); border:1px solid var(--usx-color-border);
   border-radius:var(--usx-radius-md); box-shadow:0 .4rem 1.4rem #0002;
 }
 .tools #faces button { display:flex; width:100%; padding:0 .8rem; justify-content:flex-start; font-family:var(--reader) }
 .tools [aria-pressed="true"], .tools [aria-expanded="true"] { background:var(--usx-color-surface-active); color:var(--usx-color-primary) }
-@media (max-width:620px) {
-  .tools a.usx-btn > span:last-child { display:none }
-  .tools a.usx-btn { min-width:40px; padding:0 }
-  .tools { gap:0 }
+.cards {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,max(15rem,15 * var(--reading-size))),1fr));
+  gap:1rem;
+  margin:1.4rem 0 2rem;
 }
-@media (max-width:345px) {
-  .tools button.usx-btn, .tools a.usx-btn { min-width:36px }
-  .tools #scale { min-width:50px }
+.cards a.entry {
+  display:flex; flex-direction:column; gap:.5em;
+  padding:1.25em; border:1px solid var(--usx-color-border);
+  border-radius:var(--usx-radius-lg, .75rem);
+  background:var(--usx-color-surface); color:var(--usx-color-on-surface);
+  text-decoration:none; line-height:1.55; min-width:0;
 }
+.cards a.entry:is(:hover,:focus-visible) {
+  background:var(--usx-color-surface-hover); border-color:var(--usx-color-primary)
+}
+.cards strong { font-size:1.16em; line-height:1.3; color:inherit }
+.card-icons { display:flex; align-items:center; justify-content:space-between; margin-bottom:.7em }
+.card-icons .u-icon { display:flex; color:var(--usx-color-primary) }
+.card-icons svg { width:1.65em; height:1.65em; fill:currentColor }
+.card-icons .arrow_forward svg { width:1.15em }
+
+nav.tools #appearance { margin-left:auto }
+.tools.reader-footer {
+  justify-content:center;
+  margin:2.5rem auto 0;
+  border:0;
+  border-top:1px solid var(--usx-color-border);
+  padding:.85rem 0 0;
+}
+main .credits { margin:2rem auto 0 }
