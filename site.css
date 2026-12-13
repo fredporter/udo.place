@@ -1753,9 +1753,32 @@ button[type="submit"]:hover {
 }
 
 
-html body { background:var(--usx-color-surface); color:var(--usx-color-on-surface); font-family:var(--usx-font-family-sans,system-ui); margin:0 }
-body main, main .w { width:min(92%, 72ch); margin:auto; padding:2rem 0 }
-main .w { width:100%; padding:0 }
+/* Published documents scroll at the root, outside the USX app shell. */
+html, html body {
+  height: auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: visible;
+  background: var(--usx-color-background);
+  color: var(--usx-color-on-surface);
+}
+html[data-theme="dark"] { color-scheme: dark }
+body main, main .w {
+  display: block;
+  overflow: visible;
+  background: transparent;
+  width: min(92%, 72ch);
+  margin: 0 auto;
+  padding: 2rem 0 calc(3rem + env(safe-area-inset-bottom));
+  overflow-wrap: anywhere;
+}
+main .w { width: 100%; padding: 0 }
+main .usx-prose pre { white-space: pre; overflow-x: auto }
+main a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px }
+.citation { overflow-wrap: anywhere }
+@media (pointer: coarse) {
+  #atlas.leaflet-container:not(.zoomed) { touch-action: pan-y pinch-zoom }
+}
 nav { display:flex; justify-content:space-between; margin-bottom:3rem }
 main a, main a:visited { color:var(--usx-color-primary) }
 main h1 { line-height:1.2; font-size:clamp(2rem,5vw,3rem); letter-spacing:-.035em }
