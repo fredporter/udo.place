@@ -1,3 +1,9 @@
+@font-face { font-family:'Inter'; font-weight:400; font-display:swap; src:url('/fonts/inter-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family:'Inter'; font-weight:700; font-display:swap; src:url('/fonts/inter-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family:'Merriweather'; font-weight:400; font-display:swap; src:url('/fonts/merriweather-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family:'Merriweather'; font-weight:700; font-display:swap; src:url('/fonts/merriweather-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family:'JetBrains Mono'; font-weight:400; font-display:swap; src:url('/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family:'JetBrains Mono'; font-weight:700; font-display:swap; src:url('/fonts/jetbrains-mono-latin-700-normal.woff2') format('woff2'); }
 /* ═══════════════════════════════════════════════════════════════════
    tokens-color.css — USX Color Tokens
    ═══════════════════════════════════════════════════════════════════
@@ -1825,4 +1831,39 @@ body main { padding-top: .75rem }
   #atlas .leaflet-control-zoom { display:flex; margin:3px }
   #atlas .leaflet-control-zoom a { width:34px; height:34px; line-height:32px; border:0; border-radius:0 }
   #atlas .ocean { font-size:9px }
+}
+
+/* Reading preferences stay independent of navigation and Leaflet. */
+html[data-reading="sans"], [data-face="sans"] { --reader:var(--usx-font-family-sans) }
+html[data-reading="serif"], [data-face="serif"] { --reader:var(--usx-font-family-serif) }
+html[data-reading="mono"], [data-face="mono"] { --reader:var(--usx-font-family-mono) }
+main .usx-prose, main .entry, main .w > p, main > p.legend, main > h2, main .w > h1 {
+  font-family:var(--reader);
+  font-size:var(--reading-size);
+}
+main .usx-prose :is(h1,h2,h3,h4,p,li) { font-family:inherit }
+main .usx-prose h1, main .w > h1 { font-size:clamp(1.65rem,calc(var(--reading-size) * 2),3rem) }
+main .usx-prose h2, main > h2 { font-size:calc(var(--reading-size) * 1.25) }
+main .usx-prose pre { font-size:.9em }
+.tools { position:relative; z-index:1001; font-family:var(--usx-font-family-sans) }
+.tools .reading-tools { margin-left:auto; display:flex; align-items:center; position:relative }
+.tools [hidden] { display:none }
+.tools button.usx-btn { margin:0; padding:0; min-width:42px }
+.tools button:disabled { opacity:.38; cursor:default }
+.tools #scale { font-size:.78rem; font-variant-numeric:tabular-nums; min-width:54px }
+.tools #faces {
+  position:absolute; top:calc(100% + .35rem); right:0; padding:.35rem;
+  background:var(--usx-color-surface); border:1px solid var(--usx-color-border);
+  border-radius:var(--usx-radius-md); box-shadow:0 .4rem 1.4rem #0002;
+}
+.tools #faces button { display:flex; width:100%; padding:0 .8rem; justify-content:flex-start; font-family:var(--reader) }
+.tools [aria-pressed="true"], .tools [aria-expanded="true"] { background:var(--usx-color-surface-active); color:var(--usx-color-primary) }
+@media (max-width:620px) {
+  .tools a.usx-btn > span:last-child { display:none }
+  .tools a.usx-btn { min-width:40px; padding:0 }
+  .tools { gap:0 }
+}
+@media (max-width:345px) {
+  .tools button.usx-btn, .tools a.usx-btn { min-width:36px }
+  .tools #scale { min-width:50px }
 }
