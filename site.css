@@ -1779,11 +1779,50 @@ main a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px }
 @media (pointer: coarse) {
   #atlas.leaflet-container:not(.zoomed) { touch-action: pan-y pinch-zoom }
 }
-nav { display:flex; justify-content:space-between; margin-bottom:3rem }
 main a, main a:visited { color:var(--usx-color-primary) }
 main h1 { line-height:1.2; font-size:clamp(2rem,5vw,3rem); letter-spacing:-.035em }
 .entry { display:block; padding:1rem 0; border-bottom:1px solid var(--usx-color-border); text-decoration:none }
 .entry:hover { text-decoration:underline }
-#atlas { height:clamp(290px,45vh,460px); background:var(--usx-color-surface); border:1px solid var(--usx-color-border); border-radius:1rem }
 #atlas .leaflet-popup-content { color:var(--usx-color-gray-900) }
 pre { overflow:auto }
+
+body main { padding-top: .75rem }
+.tools { display:flex; align-items:center; gap:.25rem; padding-bottom:.65rem; border-bottom:1px solid var(--usx-color-border); margin-bottom:2rem }
+.tools .usx-btn { min-height:44px; padding:0 .65rem; border:0; gap:.4rem; font-size:.95rem; color:var(--usx-color-on-surface); white-space:nowrap; text-decoration:none }
+.tools .usx-btn[aria-current], .tools .usx-btn:hover { background:var(--usx-color-surface-active); color:var(--usx-color-primary) }
+.tools .u-icon { display:inline-flex }
+.tools svg { width:22px; height:22px; fill:currentColor }
+.tools button { margin-left:auto; min-width:44px }
+.tools [hidden], [data-theme="dark"] .tools .dark_mode, [data-theme="light"] .tools .light_mode { display:none }
+.tools :focus-visible { outline:2px solid var(--usx-color-primary); outline-offset:2px }
+@media (max-width:360px) { .tools .usx-btn { padding:0 .32rem; font-size:.85rem } }
+
+/* The engraved plate keeps its paper palette in both reading modes. */
+.cartouche, .legend { text-align:center; font-family:var(--usx-font-family-serif, Georgia, serif) }
+.cartouche span { text-transform:uppercase; letter-spacing:.32em; font-size:.72rem }
+.cartouche h1 { font:italic 500 clamp(2rem,6vw,3rem)/1.2 var(--usx-font-family-serif, Georgia, serif); margin:.3rem 0 1.35rem }
+.legend { margin:.7rem 0 2rem; font-style:italic }
+.plate {
+  --ink:var(--usx-color-yellow-900);
+  --paper:var(--usx-color-yellow-100);
+  padding:5px; outline:1px solid var(--ink); outline-offset:-3px;
+  background:repeating-linear-gradient(90deg,var(--ink) 0 7px,var(--paper) 7px 14px);
+  border:2px solid var(--ink);
+}
+#atlas {
+  width:100%; aspect-ratio:2 / 1; min-height:220px; border:1px solid var(--ink);
+  background:repeating-linear-gradient(0deg,transparent 0 3px,color-mix(in srgb,var(--ink) 6%,transparent) 3px 4px),
+    radial-gradient(ellipse,var(--usx-color-yellow-050),var(--paper) 74%,color-mix(in srgb,var(--paper) 65%,var(--ink)));
+}
+#atlas .meridian { stroke:var(--ink); stroke-opacity:.3 }
+#atlas .country { stroke:var(--ink); fill:var(--tint); fill-opacity:.76 }
+#atlas .country:hover { fill:var(--usx-color-yellow-600) }
+#atlas .ocean { color:var(--ink); font:italic clamp(9px,1.6vw,13px)/1.15 Georgia,serif; text-align:center; text-shadow:0 0 3px var(--paper); pointer-events:none }
+#atlas .leaflet-control-zoom a, #atlas .leaflet-popup-content-wrapper, #atlas .leaflet-popup-tip { background:var(--paper); color:var(--ink) }
+#atlas .leaflet-control-attribution { background:var(--usx-color-yellow-050); color:var(--ink); font-size:10px }
+#atlas .rose { position:absolute; bottom:6%; left:3%; width:10%; max-width:68px; z-index:450; color:var(--ink); pointer-events:none }
+@media (max-width:520px) {
+  #atlas .leaflet-control-zoom { display:flex; margin:3px }
+  #atlas .leaflet-control-zoom a { width:34px; height:34px; line-height:32px; border:0; border-radius:0 }
+  #atlas .ocean { font-size:9px }
+}
