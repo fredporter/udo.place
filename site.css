@@ -1886,7 +1886,7 @@ nav.tools #appearance { margin-left:auto }
   border-top:1px solid var(--usx-color-border);
   padding:.85rem 0 0;
 }
-main .credits { margin:2rem auto 0 }
+main .collection { font-family:var(--reader); font-size:var(--reading-size) }
 
 #places { margin:2rem 0; text-align:center; font-family:var(--reader); font-size:var(--reading-size) }
 #places h2 { text-align:left; font:700 1.25em var(--reader) }
