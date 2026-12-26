@@ -30,7 +30,7 @@ L.polyline(lines, {className:"meridian", interactive:false, weight:.6}).addTo(ma
 const points = Array.from({length:8}, (_,i) =>
   '<g transform="rotate(' + i*45 + ') scale(' + (i%2 ? .65 : 1) + ')"><path d="M0 -44L-7 0H0Z" fill="currentColor"/><path d="M0 -44L7 0H0Z" fill="var(--paper)"/></g>'
 ).join("")
-atlas.insertAdjacentHTML("beforeend", '<svg class="rose" aria-hidden="true" viewBox="-50 -61 100 111"><text y="-47" text-anchor="middle" font-family="serif" fill="currentColor">N</text><g stroke="currentColor" fill="none"><circle r="32"/><circle r="28" stroke-dasharray="1 2"/>'+points+'</g></svg>')
+atlas.insertAdjacentHTML("beforeend", '<svg class="rose" aria-hidden="true" viewBox="-50 -61 100 111"><text class="rose-label" y="-47" text-anchor="middle" fill="currentColor">N</text><g stroke="currentColor" fill="none"><circle r="32"/><circle r="28" stroke-dasharray="1 2"/>'+points+'</g></svg>')
 
 // Leaflet draws straight lines across longitude jumps. Unwrap each island,
 // then repeat only the polygons that extend past the edge of the plate.
@@ -97,9 +97,8 @@ fetch("/countries-110m.json").then(response => response.json()).then(data => {
   L.geoJSON(countries, {
     style: {weight:.65, className:"country"},
     onEachFeature(feature, layer) {
-      const tint = tints[index++ % tints.length]
-      layer.on("add", () => layer.getElement().style.setProperty("--tint",
-        "color-mix(in srgb,var(--usx-color-" + tint + ") 40%,var(--paper))"))
+      const tintIndex = index++ % tints.length
+      layer.on("add", () => layer.getElement().classList.add("tint-" + tintIndex))
       layer.bindPopup(feature.properties.name)
       for (const button of document.querySelectorAll(".place-card")) {
         if (button.dataset.country === feature.properties.name) placeCard(button, feature)

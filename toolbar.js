@@ -28,7 +28,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 const faces = ["sans", "serif", "mono"]
 const sizes = [87.5, 100, 112.5, 125, 137.5, 150, 175, 200]
-let face = "sans"
+let face = "serif"
 let size = 100
 try {
   const storedFace = localStorage.getItem("udos-reading-face")
@@ -38,7 +38,7 @@ try {
 } catch {}
 function applyReading() {
   root.dataset.reading = face
-  root.style.setProperty("--reading-size", size / 100 + "rem")
+  root.dataset.scale = String(size)
 }
 applyReading()
 document.addEventListener("DOMContentLoaded", () => {
