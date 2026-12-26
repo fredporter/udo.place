@@ -835,6 +835,18 @@ main.usx-main--wide,
   max-width: var(--usx-page-wide-max-width);
 }
 
+/* Wide laptop / desktop / smart TV: six tracks share the frame.
+   A 280px floor cannot fit six columns at a 1440px laptop width,
+   and the written page rule keeps 6 columns on those wide sizes. */
+@media (aspect-ratio > 4/3) {
+  .usx-page--6col {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .usx-page--6col > * {
+    min-inline-size: 0;
+  }
+}
+
 .usx-page > * {
   min-width: 0;
   min-inline-size: min(100%, var(--usx-page-card-min-width));
@@ -849,12 +861,27 @@ main.usx-main--wide,
   .usx-page__span-4 { grid-column: span 4; }
 }
 
-/* 4:3 and taller: one page, at most 3 columns. Wider than 4:3 keeps 6. */
+/* 4:3 and taller: one page, 1 to 3 columns by width. */
 @media (max-aspect-ratio: 4/3) {
   .usx-page--6col,
   .usx-page--4col {
     --usx-page-cols: 3;
     max-width: var(--usx-page-max-width);
+  }
+}
+@media (max-aspect-ratio: 4/3) and (max-width: 936px) {
+  .usx-page--3col,
+  .usx-page--4col,
+  .usx-page--6col {
+    --usx-page-cols: 2;
+  }
+}
+@media (max-aspect-ratio: 4/3) and (max-width: 632px) {
+  .usx-page--2col,
+  .usx-page--3col,
+  .usx-page--4col,
+  .usx-page--6col {
+    --usx-page-cols: 1;
   }
 }
 
